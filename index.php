@@ -5,9 +5,12 @@
     <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1"/>
     <link rel="apple-touch-icon" href="apple-touch-icon.png"/>
     <script type="text/javascript" src="http://www.google.com/jsapi"></script>
-    <link rel="stylesheet" href="http://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.css"/>
-    <script src="http://code.jquery.com/jquery-1.11.1.min.js"></script>
-    <script src="http://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.js"></script>
+    <link rel="stylesheet" href="jquery.mobile-1.4.5.min.css"/>
+    <script
+        src="https://code.jquery.com/jquery-1.12.4.js"
+        integrity="sha256-Qw82+bXyGq6MydymqBxNPYTaUXXq7c8v3CwiYwLLNXU="
+        crossorigin="anonymous"></script>
+    <script src="jquery.mobile-1.4.5.min.js"></script>
     <script type="text/javascript" src="conversions.js"></script>
 
     <title>Treadmill Science</title>
@@ -53,13 +56,6 @@
     }
 
     ?>
-    <script>
-        var jQT = new $.jQT({    // `new` keyword is now mandatory (was optional before rc6).
-            icon: 'jqtouch.png',
-            statusBar: 'black-translucent',
-            preloadImages: []
-        });
-    </script>
 </head>
 <body onload="myinit()">
 <div id="home">
