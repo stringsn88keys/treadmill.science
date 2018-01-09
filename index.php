@@ -4,7 +4,6 @@
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1"/>
     <link rel="apple-touch-icon" href="apple-touch-icon.png"/>
-    <script type="text/javascript" src="http://www.google.com/jsapi"></script>
     <link rel="stylesheet" href="jquery.mobile-1.4.5.min.css"/>
     <script
         src="https://code.jquery.com/jquery-1.12.4.js"
