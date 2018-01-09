@@ -10,7 +10,7 @@
     <script src="http://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.js"></script>
     <script type="text/javascript" src="conversions.js"></script>
 
-    <title><?php = htmlspecialchars($_SERVER["HTTP_HOST"]) ?></title>
+    <title>Treadmill Science</title>
     <style type="text/css">
     </style>
     <meta name="viewport" content="width = device-width">
