@@ -10,11 +10,11 @@
     <script src="http://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.js"></script>
     <script type="text/javascript" src="conversions.js"></script>
 
-    <title><?= htmlspecialchars($_SERVER["HTTP_HOST"]) ?></title>
+    <title><?php = htmlspecialchars($_SERVER["HTTP_HOST"]) ?></title>
     <style type="text/css">
     </style>
     <meta name="viewport" content="width = device-width">
-    <?
+    <?php
     // fill_option_int over range of [$low,$high)
     function fill_option_int($low, $high, $default, $value_format, $display_format)
     {
@@ -90,7 +90,7 @@
     <h1>Mile Pace to Speed (in MPH)</h1>
     <ul>
         <li class="fields">
-            <?
+            <?php
             echo 'Select Mile Pace [MM:SS]<br><select class="numbers" onchange="changepace()" name="minutes">';
             fill_option_int(3, 20, 10, "%d", "%d");
             echo '</select> : <select class="numbers" onchange="changepace()" name="seconds">';
@@ -107,7 +107,7 @@
     <h1>Speed (MPH) to Pace</h1>
     <ul>
         <li class="fields">
-            <?
+            <?php
             echo 'Select Speed (in MPH)<br><select class="numbers" onchange="changemph()" name="mph">';
             fill_option_decimal(10, 150, 60, 10);
             echo '</select>';
@@ -122,7 +122,7 @@
     <h1>Interval Time to MPH</h1>
     <ul>
         <li class="fields">
-            <?
+            <?php
             $distances = array(50, 100, 200, 300, 400, 500, 600, 800, 1000, 1200, 1500, 1600);
             echo 'Select Interval Distance<br><select class="numbers" onchange="changeinterval()" name="intervaldistance">';
             fill_option_array($distances, 800);
@@ -130,7 +130,7 @@
             ?>
         </li>
         <li class="fields">
-            <?
+            <?php
             echo 'Select Interval Time<br><select class="numbers" onchange="changeinterval()" name="intervalminutes">';
             fill_option_int(0, 10, 5, "%d", "%d");
             echo '</select> : <select class="numbers" onchange="changeinterval()" name="intervalseconds">';
@@ -147,7 +147,7 @@
     <h1>Race Time to MPH</h1>
     <ul>
         <li class="fields">
-            <?
+            <?php
             $distances = array("5k", "8k", "5 Mile", "10k", "15k", "10 Mile",
                 "Half-Marathon", "30k", "Marathon", "50k", "50 Mile", "100 Mile");
             echo 'Select Race Distance<br><select class="numbers" onchange="changerace()" name="racedistance">';
