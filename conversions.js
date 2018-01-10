@@ -1,4 +1,4 @@
-
+// FIXME it's almost like this was coded as a C programmer.
 function myinit()
 {
   changepace();
@@ -30,12 +30,12 @@ function changeinterval()
   var mph = 3600/(parseFloat(minutes)*60+parseFloat(seconds))*parseFloat(meters)/1609.344;
 
 
-  $('#intervalmph').html('Speed:<br>'+mph.toFixed(2)+' MPH');
+  $('#outputIntervalMPH').val(mph.toFixed(2));
 }
 
 function changemph()
 {
-  var mph=document.getElementsByName('mph')[0].value;
+  var mph=document.getElementsByName('inputMPH')[0].value;
   var seconds = 36000/parseFloat(mph);
   var minutes = seconds / 60;
   seconds = seconds % 60;
@@ -44,10 +44,10 @@ function changemph()
 
   if(seconds >= 10)
   {
-    $('#pace').html('Pace:<br>'+minutes+':'+seconds);
+    $('#outputPace').val(minutes+':'+seconds);
   }
   else
   {
-    $('#pace').html('Pace:<br>'+minutes+':0'+seconds);
+    $('#outputPace').val(minutes+':0'+seconds);
   }
 }

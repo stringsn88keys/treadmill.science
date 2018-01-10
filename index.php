@@ -118,15 +118,26 @@
     <div id="collapseMphToPace" class="collapse" role="tabpanel" aria-labelledby="mphtopace"
          data-parent="#accordion">
         <div class="card-body">
-            <div class="fields">
-                <?php
-                echo 'Select Speed (in MPH)<br><select class="numbers" onchange="changemph()" name="mph">';
-                fill_option_decimal(10, 150, 60, 10);
-                echo '</select>';
-                ?>
+            <div class="input-group" id="mph-input-group">
+                    <span class="input-group-prepend">
+                    <label class="input-group-text" for="inputMPH">Speed</label>
+                    </span>
+                <select class="numbers custom-select" onchange="changemph()" name="inputMPH">
+                    <?php fill_option_decimal(10, 150, 60, 10); ?>
+                </select>
+                <span class="input-group-append">
+                <label class="input-group-text" for="inputMPH">MPH</label>
+                </span>
+
             </div>
-            <div class="fields" id="pace">
-                Pace:<br>10'00"
+            <div class="input-group">
+                    <span class="input-group-prepend">
+                        <label class="input-group-text" for="outputPace">Pace:</label>
+                    </span>
+                <input type="text" id="outputPace" readonly class="form-control" value="10'00&quot;">
+                <span class="input-group-append">
+                <label class="input-group-text" for="inputMPH">per mile</label>
+                </span>
             </div>
         </div>
     </div>
@@ -144,22 +155,37 @@
             <div class="fields">
                 <?php
                 $distances = array(50, 100, 200, 300, 400, 500, 600, 800, 1000, 1200, 1500, 1600);
-                echo 'Select Interval Distance<br><select class="numbers" onchange="changeinterval()" name="intervaldistance">';
-                fill_option_array($distances, 800);
-                echo '</select>';
                 ?>
+                Select Interval Distance<br>
+                <div class="input-group">
+                    <span class="input-group-prepend">
+                        <label class="input-group-text" for="intervaldistance">Interval</label>
+                    </span>
+                <select class="numbers custom-select" onchange="changeinterval()"
+                        name="intervaldistance">
+                    <?php fill_option_array($distances, 800); ?>
+                </select>
+                                    <span class="input-group-append">
+                <label class="input-group-text" for="intervaldistance">in</label>
+                </span>
+                    <select name="intervalminutes" class="numbers custom-select" onchange="changeinterval()">
+                        <?php fill_option_int(0, 10, 5, "%d", "%d"); ?>
+                    </select>
+                    <span class="input-group-append">
+                        <label class="input-group-text" for="inputPaceSeconds">:</label></span>
+                    <select class="numbers custom-select" name="intervalseconds" onchange="changeinterval()">
+                        <?php fill_option_int(0, 60, 0, "%d", "%02d"); ?>
+                    </select>
+                </div>
             </div>
-            <div class="fields">
-                <?php
-                echo 'Select Interval Time<br><select class="numbers" onchange="changeinterval()" name="intervalminutes">';
-                fill_option_int(0, 10, 5, "%d", "%d");
-                echo '</select> : <select class="numbers" onchange="changeinterval()" name="intervalseconds">';
-                fill_option_int(0, 60, 0, "%d", "%02d");
-                echo '</select>'
-                ?>
-            </div>
-            <div class="fields" id="intervalmph">
-                Speed:<br>6.00 MPH
+            <div class="input-group">
+                    <span class="input-group-prepend">
+                        <label class="input-group-text" for="outputIntervalMPH">Speed:</label>
+                    </span>
+                <input type="text" id="outputIntervalMPH" readonly class="form-control" value="6.00">
+                    <span class="input-group-append">
+                        <label class="input-group-text" for="outputIntervalMPH">MPH<label>
+                    </span>
             </div>
         </div>
     </div>
