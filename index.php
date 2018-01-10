@@ -80,7 +80,7 @@
             <div class="card-body">
                 <div class="input-group" id="mile-pace-input-group">
                     <span class="input-group-prepend">
-                    <label class="input-group-text" for="inputPaceMinutes">Select Mile Pace [MM:SS]</label>
+                    <label class="input-group-text" for="inputPaceMinutes">Mile Pace</label>
                     </span>
                     <select id="inputPaceMinutes" class="numbers custom-select" onchange="changepace()" name="minutes">
                         <?php
