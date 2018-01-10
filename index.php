@@ -156,17 +156,15 @@
                 <?php
                 $distances = array(50, 100, 200, 300, 400, 500, 600, 800, 1000, 1200, 1500, 1600);
                 ?>
-                Select Interval Distance<br>
+                Select Interval Distance / Pace:
                 <div class="input-group">
-                    <span class="input-group-prepend">
-                        <label class="input-group-text" for="intervaldistance">Interval</label>
-                    </span>
+
                 <select class="numbers custom-select" onchange="changeinterval()"
                         name="intervaldistance">
                     <?php fill_option_array($distances, 800); ?>
                 </select>
                                     <span class="input-group-append">
-                <label class="input-group-text" for="intervaldistance">in</label>
+                <label class="input-group-text" for="intervaldistance">m in</label>
                 </span>
                     <select name="intervalminutes" class="numbers custom-select" onchange="changeinterval()">
                         <?php fill_option_int(0, 10, 5, "%d", "%d"); ?>
