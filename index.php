@@ -95,11 +95,11 @@
                         ?>
                     </select>
                 </div>
-                <div class="input-group" id="speed">
+                <div class="input-group">
                     <span class="input-group-prepend">
                         <label class="input-group-text" for="outputMPH">Speed:</label>
                     </span>
-                    <input type="text" class="form-control" readonly value="6.00">
+                    <input type="text" id="outputMPH" readonly class="form-control" value="6.00">
                     <span class="input-group-append">
                         <label class="input-group-text" for="outputMPH">MPH<label>
                     </span>
