@@ -19,7 +19,7 @@ function changepace()
   var mph = 3600/(parseFloat(minutes)*60+parseFloat(seconds));
 
 
-  $('#speed').html('Speed:<br>'+mph.toFixed(2)+' MPH');
+  $('#speed').value(mph.toFixed(2));
 }
 
 function changeinterval()

@@ -78,18 +78,32 @@
         <div id="collapsePaceToMph" class="collapse" role="tabpanel" aria-labelledby="pacetomph"
              data-parent="#accordion">
             <div class="card-body">
-                <li class="fields">
-                    <?php
-                    echo 'Select Mile Pace [MM:SS]<br><select class="numbers" onchange="changepace()" name="minutes">';
-                    fill_option_int(3, 20, 10, "%d", "%d");
-                    echo '</select> : <select class="numbers" onchange="changepace()" name="seconds">';
-                    fill_option_int(0, 60, 0, "%d", "%02d");
-                    echo '</select>'
-                    ?>
-                </li>
-                <li class="fields" id="speed">
-                    Speed:<br>6.00 MPH
-                </li>
+                <div class="input-group" id="mile-pace-input-group">
+                    <span class="input-group-prepend">
+                    <label class="input-group-text" for="inputPaceMinutes">Select Mile Pace [MM:SS]</label>
+                    </span>
+                    <select id="inputPaceMinutes" class="numbers custom-select" onchange="changepace()" name="minutes">
+                        <?php
+                        fill_option_int(3, 20, 10, "%d", "%d");
+                        ?>
+                    </select>
+                    <span class="input-group-append">
+                        <label class="input-group-text" for="inputPaceSeconds">:</label></span>
+                    <select class="numbers custom-select" id="#inputPaceSeconds" onchange="changepace()" name="seconds">';
+                        <?php
+                        fill_option_int(0, 60, 0, "%d", "%02d");
+                        ?>
+                    </select>
+                </div>
+                <div class="input-group" id="speed">
+                    <span class="input-group-prepend">
+                        <label class="input-group-text" for="outputMPH">Speed:</label>
+                    </span>
+                    <input type="text" class="form-control" readonly value="6.00">
+                    <span class="input-group-append">
+                        <label class="input-group-text" for="outputMPH">MPH<label>
+                    </span>
+                </div>
             </div>
         </div>
     </div>
@@ -103,16 +117,16 @@
         <div id="collapseMphToPace" class="collapse" role="tabpanel" aria-labelledby="mphtopace"
              data-parent="#accordion">
             <div class="card-body">
-                <li class="fields">
+                <div class="fields">
                     <?php
                     echo 'Select Speed (in MPH)<br><select class="numbers" onchange="changemph()" name="mph">';
                     fill_option_decimal(10, 150, 60, 10);
                     echo '</select>';
                     ?>
-                </li>
-                <li class="fields" id="pace">
+                </div>
+                <div class="fields" id="pace">
                     Pace:<br>10'00"
-                </li>
+                </div>
             </div>
         </div>
     </div>
@@ -126,15 +140,15 @@
         <div id="collapseIntervalTimeToMph" class="collapse" role="tabpanel" aria-labelledby="intervaltimetomph"
              data-parent="#accordion">
             <div class="card-body">
-                <li class="fields">
+                <div class="fields">
                     <?php
                     $distances = array(50, 100, 200, 300, 400, 500, 600, 800, 1000, 1200, 1500, 1600);
                     echo 'Select Interval Distance<br><select class="numbers" onchange="changeinterval()" name="intervaldistance">';
                     fill_option_array($distances, 800);
                     echo '</select>';
                     ?>
-                </li>
-                <li class="fields">
+                </div>
+                <div class="fields">
                     <?php
                     echo 'Select Interval Time<br><select class="numbers" onchange="changeinterval()" name="intervalminutes">';
                     fill_option_int(0, 10, 5, "%d", "%d");
@@ -142,10 +156,10 @@
                     fill_option_int(0, 60, 0, "%d", "%02d");
                     echo '</select>'
                     ?>
-                </li>
-                <li class="fields" id="intervalmph">
+                </div>
+                <div class="fields" id="intervalmph">
                     Speed:<br>6.00 MPH
-                </li>
+                </div>
             </div>
         </div>
     </div>
@@ -159,7 +173,7 @@
         <div id="collapseRaceTimeToMph" class="collapse" role="tabpanel" aria-labelledby="racetimetomph"
              data-parent="#accordion">
             <div class="card-body">
-                <li class="fields">
+                <div class="fields">
                     <?php
                     $distances = array("5k", "8k", "5 Mile", "10k", "15k", "10 Mile",
                         "Half-Marathon", "30k", "Marathon", "50k", "50 Mile", "100 Mile");
@@ -167,10 +181,10 @@
                     fill_option_array($distances, "10k");
                     echo '</select>';
                     ?>
-                </li>
-                <li>
+                </div>
+                <div>
                     Under Construction
-                </li>
+                </div>
             </div>
         </div>
     </div>
