@@ -27,22 +27,21 @@
     {
         for ($i = $low; $i < $high; $i++) {
             if ($i == $default) {
-                printf("<option value\"" . $value_format . "\" selected=\"true\">"
-                    . $display_format . "</option>\n", $i, $i);
+                printf("<option value\"" . $value_format . "\" selected=\"true\">" . $display_format . "</option>\n", $i, $i);
             } else {
                 printf("<option value\"" . $value_format . "\">" . $display_format . "</option>\n", $i, $i);
             }
         }
     }
 
-    // fill_option_decimal over range of [$low,$high) / $factor
-    function fill_option_decimal($low, $high, $default, $factor)
+    // fill_option_decimal over range of [$low,$high) by $step
+    function fill_option_decimal($low, $high, $default, $step)
     {
-        for ($i = $low; $i < $high; $i++) {
-            if ($i == $default) {
-                echo "<option value=\"$i\" selected=\"true\">" . (int)($i / $factor) . "." . ($i % $factor) . "</option>";
+        for ($i = $low; $i < $high; $i += $step) {
+            if (abs($i - $default) < ($step / 2.0)) {
+                printf("<option value=\"%.1f\" selected=\"true\">%.1f</option>", $i, $i);
             } else {
-                echo "<option value=\"$i\">" . (int)($i / $factor) . "." . ($i % $factor) . "</option>";
+                printf("<option value=\"%.1f\">%.1f</option>", $i, $i);
             }
         }
     }
@@ -61,7 +60,7 @@
 
     ?>
 </head>
-<body onload="myinit()">
+<body>
 <div id="home">
     <div class="toolbar">
         <h1>Treadmill Science</h1>
@@ -83,14 +82,14 @@
                     <span class="input-group-prepend">
                     <label class="input-group-text" for="inputPaceMinutes">Mile Pace</label>
                     </span>
-                <select id="inputPaceMinutes" class="numbers custom-select" onchange="changepace()" name="minutes">
+                <select id="inputPaceMinutes" class="numbers custom-select" name="minutes" data-calc="pacetomph">
                     <?php
                     fill_option_int(3, 20, 10, "%d", "%d");
                     ?>
                 </select>
                     <span class="input-group-append">
                         <label class="input-group-text" for="inputPaceSeconds">:</label></span>
-                <select class="numbers custom-select" id="#inputPaceSeconds" onchange="changepace()" name="seconds">';
+                <select class="numbers custom-select" id="inputPaceSeconds" name="seconds" data-calc="pacetomph">';
                     <?php
                     fill_option_int(0, 60, 0, "%d", "%02d");
                     ?>
@@ -122,8 +121,8 @@
                     <span class="input-group-prepend">
                     <label class="input-group-text" for="inputMPH">Speed</label>
                     </span>
-                <select class="numbers custom-select" onchange="changemph()" name="inputMPH">
-                    <?php fill_option_decimal(10, 150, 60, 10); ?>
+                <select class="numbers custom-select" name="inputMPH">
+                    <?php fill_option_decimal(1.0, 15.0, 6.0, 0.1); ?>
                 </select>
                 <span class="input-group-append">
                 <label class="input-group-text" for="inputMPH">MPH</label>
@@ -159,19 +158,18 @@
                 Select Interval Distance / Pace:
                 <div class="input-group">
 
-                <select class="numbers custom-select" onchange="changeinterval()"
-                        name="intervaldistance">
-                    <?php fill_option_array($distances, 800); ?>
-                </select>
+                    <select class="numbers custom-select" name="intervaldistance" data-calc="intervalpace">
+                        <?php fill_option_array($distances, 800); ?>
+                    </select>
                                     <span class="input-group-append">
                 <label class="input-group-text" for="intervaldistance">m in</label>
                 </span>
-                    <select name="intervalminutes" class="numbers custom-select" onchange="changeinterval()">
+                    <select name="intervalminutes" class="numbers custom-select" data-calc="intervalpace">
                         <?php fill_option_int(0, 10, 5, "%d", "%d"); ?>
                     </select>
                     <span class="input-group-append">
                         <label class="input-group-text" for="inputPaceSeconds">:</label></span>
-                    <select class="numbers custom-select" name="intervalseconds" onchange="changeinterval()">
+                    <select class="numbers custom-select" name="intervalseconds" data-calc="intervalpace">
                         <?php fill_option_int(0, 60, 0, "%d", "%02d"); ?>
                     </select>
                 </div>
@@ -185,6 +183,42 @@
                         <label class="input-group-text" for="outputIntervalMPH">MPH<label>
                     </span>
             </div>
+        </div>
+    </div>
+    <a data-toggle="collapse" href="#collapseInclineEquivalent" role="button"
+       aria-controls="collapseInclineEquivalent">
+        <div class="card-header" role="tab" id="inclineequivalent">
+            <h5 class="mb-0">
+                Incline Equivalent Pace
+            </h5>
+        </div>
+    </a>
+    <div id="collapseInclineEquivalent" class="collapse" role="tabpanel" aria-labelledby="inclineequivalent"
+         data-parent="#accordion">
+        <div class="card-body">
+            <div class="input-group">
+                <span class="input-group-prepend">
+                    <label class="input-group-text" for="inclinemph">Speed:</label>
+                </span>
+                <select class="numbers custom-select" name="inclinemph" data-calc="inclineequiv">
+                    <?php fill_option_decimal(3.0, 15.0, 6.0, 0.1) ?>
+                </select>
+                <span class="input-group-append">
+                    <label class="input-group-text" for="inclinepercent">Incline %:</label>
+                </span>
+                <select class="numbers custom-select" name="inclinepercent" data-calc="inclineequiv">
+                    <?php fill_option_decimal(0.0, 15.0, 1.0, 0.5) ?>
+                </select>
+            </div>
+            <div class="input-group">
+                    <span class="input-group-prepend">
+                        <label class="input-group-text" for="outputInclineEquiv">Equivalent pace:</label>
+                    </span>
+                <input type="text" id="outputInclineEquiv" readonly class="form-control" value="??">
+            </div>
+            I fudged the calculation explained for <a href="http://mervsrunning.com/runcalc">Merv's Running Calculator</a> for the above.
+
+            If you want numbers sourced directly from real-life data, go to <a href="https://www.hillrunner.com/calculators/treadmill-pace-conversions/">Hill Runner Treadmill Pace Conversions</a> I just wanted something that came up on my iPhone cleanly.
         </div>
     </div>
     <a data-toggle="collapse" href="#collapseRaceTimeToMph" role="button"
@@ -202,7 +236,7 @@
                 <?php
                 $distances = array("5k", "8k", "5 Mile", "10k", "15k", "10 Mile",
                     "Half-Marathon", "30k", "Marathon", "50k", "50 Mile", "100 Mile");
-                echo 'Select Race Distance<br><select class="numbers" onchange="changerace()" name="racedistance">';
+                echo 'Select Race Distance<br><select class="numbers" name="racedistance">';
                 fill_option_array($distances, "10k");
                 echo '</select>';
                 ?>
