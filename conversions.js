@@ -19,42 +19,38 @@ $(function () {
         $('#outputIntervalMPH').val(mph.toFixed(2));
     }
 
-    function changemph() {
-        var mph = document.getElementsByName('inputMPH')[0].value;
+    function mphToPace(mph) {
         var seconds = 3600 / parseFloat(mph);
         var minutes = seconds / 60;
         seconds = seconds % 60;
-        minutes = minutes.toFixed(0);
+        minutes = Math.trunc(minutes);
         seconds = seconds.toFixed(1);
-
         if (seconds >= 10) {
-            $('#outputPace').val(minutes + ':' + seconds);
+            return(minutes + ':' + seconds);
         }
         else {
-            $('#outputPace').val(minutes + ':0' + seconds);
+            return(minutes + ':0' + seconds);
         }
+    }
+    function changemph() {
+        var mph = document.getElementsByName('inputMPH')[0].value;
+
+
+        $('#outputPace').val(mphToPace(mph))
     }
 
     function changeinclineequiv() {
         var mph = document.getElementsByName('inclinemph')[0].value;
         var incline = document.getElementsByName('inclinepercent')[0].value;
 
-        var equiv = 60.0 / mph * (1
-                /
-                (1 +
+        var equiv = mph * (1 +
                     (
                         (incline / 100.0)
                         - (mph / 1000.0)
                     ) * 4.5
                 )
-            );
-        minutes = equiv.toFixed(0);
-        seconds = (equiv * 60 % 60).toFixed(0);
-        if(seconds >= 10) {
-            $('#outputInclineEquiv').val(minutes + ':' + seconds);
-        } else {
-            $('#outputInclineEquiv').val(minutes + ':0' + seconds);
-        }
+        $('#outputInclineEquiv').val(mphToPace(equiv));
+
     }
 
 

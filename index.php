@@ -17,7 +17,7 @@
 
     <script type="text/javascript" src="conversions.js"></script>
 
-    <title>Treadmill Science</title>
+    <title>Treadmill Science - a collection of treadmill conversion calculators</title>
     <style type="text/css">
     </style>
     <meta name="viewport" content="width = device-width">
@@ -82,17 +82,13 @@
                     <span class="input-group-prepend">
                     <label class="input-group-text" for="inputPaceMinutes">Mile Pace</label>
                     </span>
-                <select id="inputPaceMinutes" class="numbers custom-select" name="minutes" data-calc="pacetomph">
-                    <?php
-                    fill_option_int(3, 20, 10, "%d", "%d");
-                    ?>
+                <select id="inputPaceMinutes" class="custom-select" name="minutes" data-calc="pacetomph">
+                    <?php fill_option_int(3, 20, 10, "%d", "%d"); ?>
                 </select>
                     <span class="input-group-append">
                         <label class="input-group-text" for="inputPaceSeconds">:</label></span>
-                <select class="numbers custom-select" id="inputPaceSeconds" name="seconds" data-calc="pacetomph">';
-                    <?php
-                    fill_option_int(0, 60, 0, "%d", "%02d");
-                    ?>
+                <select class="custom-select" id="inputPaceSeconds" name="seconds" data-calc="pacetomph">';
+                    <?php fill_option_int(0, 60, 0, "%d", "%02d"); ?>
                 </select>
             </div>
             <div class="input-group">
@@ -121,7 +117,7 @@
                     <span class="input-group-prepend">
                     <label class="input-group-text" for="inputMPH">Speed</label>
                     </span>
-                <select class="numbers custom-select" name="inputMPH">
+                <select class="custom-select" name="inputMPH" data-calc="mphtopace">
                     <?php fill_option_decimal(1.0, 15.0, 6.0, 0.1); ?>
                 </select>
                 <span class="input-group-append">
@@ -158,18 +154,18 @@
                 Select Interval Distance / Pace:
                 <div class="input-group">
 
-                    <select class="numbers custom-select" name="intervaldistance" data-calc="intervalpace">
+                    <select class="custom-select" name="intervaldistance" data-calc="intervalpace">
                         <?php fill_option_array($distances, 800); ?>
                     </select>
                                     <span class="input-group-append">
                 <label class="input-group-text" for="intervaldistance">m in</label>
                 </span>
-                    <select name="intervalminutes" class="numbers custom-select" data-calc="intervalpace">
+                    <select name="intervalminutes" class="custom-select" data-calc="intervalpace">
                         <?php fill_option_int(0, 10, 5, "%d", "%d"); ?>
                     </select>
                     <span class="input-group-append">
                         <label class="input-group-text" for="inputPaceSeconds">:</label></span>
-                    <select class="numbers custom-select" name="intervalseconds" data-calc="intervalpace">
+                    <select class="custom-select" name="intervalseconds" data-calc="intervalpace">
                         <?php fill_option_int(0, 60, 0, "%d", "%02d"); ?>
                     </select>
                 </div>
@@ -200,13 +196,13 @@
                 <span class="input-group-prepend">
                     <label class="input-group-text" for="inclinemph">Speed:</label>
                 </span>
-                <select class="numbers custom-select" name="inclinemph" data-calc="inclineequiv">
+                <select class="custom-select" name="inclinemph" data-calc="inclineequiv">
                     <?php fill_option_decimal(3.0, 15.0, 6.0, 0.1) ?>
                 </select>
                 <span class="input-group-append">
                     <label class="input-group-text" for="inclinepercent">Incline %:</label>
                 </span>
-                <select class="numbers custom-select" name="inclinepercent" data-calc="inclineequiv">
+                <select class="custom-select" name="inclinepercent" data-calc="inclineequiv">
                     <?php fill_option_decimal(0.0, 15.0, 1.0, 0.5) ?>
                 </select>
             </div>
@@ -216,50 +212,92 @@
                     </span>
                 <input type="text" id="outputInclineEquiv" readonly class="form-control" value="??">
             </div>
-            I fudged the calculation explained for <a href="http://mervsrunning.com/runcalc">Merv's Running Calculator</a> for the above.
+            I fudged the calculation explained for <a href="http://mervsrunning.com/runcalc">Merv's Running
+                Calculator</a> for the above.<br/>
 
-            If you want numbers sourced directly from real-life data, go to <a href="https://www.hillrunner.com/calculators/treadmill-pace-conversions/">Hill Runner Treadmill Pace Conversions</a> I just wanted something that came up on my iPhone cleanly.
+            If you want numbers sourced directly from real-life data, go to <a
+                href="https://www.hillrunner.com/calculators/treadmill-pace-conversions/">Hill Runner Treadmill Pace
+                Conversions</a> I just wanted something that came up on my iPhone cleanly.
+            <br/>Of course, <a href="https://www.realclearscience.com/quick_and_clear_science/2017/05/30/you_may_need_to_run_15_faster_on_a_treadmill_to_equal_running_outside.html">You May Need to Run 15% Faster on a Treadmill to Equal Running Outside</a> completely disagrees.
         </div>
     </div>
+    <?php
+        function card_header($title) {
+        }
+    ?>
+
     <a data-toggle="collapse" href="#collapseRaceTimeToMph" role="button"
        aria-controls="collapseRaceTimeToMph">
         <div class="card-header" role="tab" id="racetimetomph">
             <h5 class="mb-0">
-                Race Time to MPH
+                Race Time to MPH/Pace
             </h5>
         </div>
     </a>
     <div id="collapseRaceTimeToMph" class="collapse" role="tabpanel" aria-labelledby="racetimetomph"
          data-parent="#accordion">
         <div class="card-body">
-            <div class="fields">
-                <?php
-                $distances = array("5k", "8k", "5 Mile", "10k", "15k", "10 Mile",
-                    "Half-Marathon", "30k", "Marathon", "50k", "50 Mile", "100 Mile");
-                echo 'Select Race Distance<br><select class="numbers" name="racedistance">';
-                fill_option_array($distances, "10k");
-                echo '</select>';
-                ?>
+            Race info:
+            <div class="input-group">
+                <span class="input-group-prepend">
+                    <label class="input-group-text" for="racedistance">Race Distance:</label>
+                </span>
+                <select class="custom-select" name="racedistance">
+                    <?php
+                    $distances = array("5k", "8k", "5 Mile", "10k", "15k", "10 Mile",
+                        "Half-Marathon", "30k", "Marathon", "50k", "50 Mile", "100 Mile");
+                    fill_option_array($distances, "10k");
+                    ?>
+                </select>
             </div>
-            <div>
-                Under Construction
+            <div class="input-group" id="mile-pace-input-group">
+                <span class="input-group-prepend">
+                    <label class="input-group-text" for="raceminutes">Race time</label>
+                </span>
+                <select id="inputPaceMinutes" class="custom-select" name="racehours" data-calc="racetime">
+                    <?php fill_option_int(0, 48, 0, "%d", "%d"); ?>
+                </select>
+                <span class="input-group-append">
+                    <label class="input-group-text" for="inputPaceSeconds">:</label>
+                </span>
+                <select id="inputPaceMinutes" class="custom-select" name="raceminutes" data-calc="racetime">
+                    <?php fill_option_int(0, 60, 10, "%d", "%d"); ?>
+                </select>
+                <span class="input-group-append">
+                    <label class="input-group-text" for="inputPaceSeconds">:</label>
+                </span>
+                <select class="custom-select" id="inputPaceSeconds" name="raceseconds" data-calc="racetime">';
+                    <?php fill_option_int(0, 60, 0, "%d", "%02d"); ?>
+                </select>
+            </div>
+            Results:
+            <div class="input-group">
+                <span class="input-group-prepend">
+                    <label class="input-group-text" for="racepace">Race pace:</label>
+                </span>
+                <input type="text" id="racepace" readonly class="form-control" value="??">
+            </div>
+            <div class="input-group">
+                <span class="input-group-prepend">
+                    <label class="input-group-text" for="racepace">Race speed (MPH):</label>
+                </span>
+                <input type="text" id="racespeed" readonly class="form-control" value="??">
             </div>
         </div>
+        <div id="walkbreakimpact" data-role="collapsible">
+        </div>
+        <div id="buildintervalplan" data-role="collapsible">
+        </div>
     </div>
-    <div id="walkbreakimpact" data-role="collapsible">
-    </div>
-    <div id="buildintervalplan" data-role="collapsible">
-    </div>
-</div>
-<script async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
-<!-- TreadmillScience -->
-<ins class="adsbygoogle"
-     style="display:block"
-     data-ad-client="ca-pub-3833861330075529"
-     data-ad-slot="6768203509"
-     data-ad-format="auto"></ins>
-<script>
-    (adsbygoogle = window.adsbygoogle || []).push({});
-</script>
+    <script async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+    <!-- TreadmillScience -->
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="ca-pub-3833861330075529"
+         data-ad-slot="6768203509"
+         data-ad-format="auto"></ins>
+    <script>
+        (adsbygoogle = window.adsbygoogle || []).push({});
+    </script>
 </body>
 </html>
