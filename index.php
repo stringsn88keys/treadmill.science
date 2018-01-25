@@ -3,6 +3,7 @@
 <html>
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1"/>
+    <meta name="description" content="A collection of pace conversions to/from MPH, built with my iPhone and treadmill in mind."/>
     <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-beta.3/css/bootstrap.min.css"
           integrity="sha384-Zug+QiDoJOrZ5t4lssLdxGhVrurbmBWopoEl+M6BdEfwnCJZtKxi1KgxUyJq13dy" crossorigin="anonymous">
     <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"
@@ -17,21 +18,33 @@
 
     <script type="text/javascript" src="conversions.js"></script>
 
-    <title>Treadmill Science - a collection of treadmill conversion calculators</title>
+    <title>Treadmill Science - a collection of treadmill pace conversion calculators</title>
     <style type="text/css">
     </style>
     <meta name="viewport" content="width = device-width">
     <?php
+    function fill_option_array_with_display_values($values, $display_values, $default)
+    {
+        foreach ($values as $key => $choice) {
+            if ($choice == $default) {
+                echo "<option value=\"$choice\" selected=\"true\">" . $display_values[$key] . "</option>";
+            } else {
+                echo "<option value=\"$choice\">" . $display_values[$key] . "</option>";
+            }
+        }
+    }
+
     // fill_option_int over range of [$low,$high)
     function fill_option_int($low, $high, $default, $value_format, $display_format)
     {
+        $values = [];
+        $displays = [];
         for ($i = $low; $i < $high; $i++) {
-            if ($i == $default) {
-                printf("<option value\"" . $value_format . "\" selected=\"true\">" . $display_format . "</option>\n", $i, $i);
-            } else {
-                printf("<option value\"" . $value_format . "\">" . $display_format . "</option>\n", $i, $i);
-            }
+            $values[] = sprintf($value_format, $i);
+            $displays[] = sprintf($display_format, $i);
         }
+        $choice = sprintf($value_format, $default);
+        fill_option_array_with_display_values($values, $displays, $choice);
     }
 
     // fill_option_decimal over range of [$low,$high) by $step
@@ -46,16 +59,11 @@
         }
     }
 
+
     // fill_option_array
     function fill_option_array($choices, $default)
     {
-        foreach ($choices as $choice) {
-            if ($choice == $default) {
-                echo "<option value=\"$choice\" selected=\"true\">" . $choice . "</option>";
-            } else {
-                echo "<option value=\"$choice\">" . $choice . "</option>";
-            }
-        }
+        fill_option_array_with_display_values($choices, $choices, $default);
     }
 
     ?>
@@ -63,7 +71,7 @@
 <body>
 <div id="home">
     <div class="toolbar">
-        <h1>Treadmill Science</h1>
+        <h1>Treadmill Pace Conversions</h1>
     </div>
 </div>
 <div id="accordion" role="tablist">
@@ -153,7 +161,6 @@
                 ?>
                 Select Interval Distance / Pace:
                 <div class="input-group">
-
                     <select class="custom-select" name="intervaldistance" data-calc="intervalpace">
                         <?php fill_option_array($distances, 800); ?>
                     </select>
@@ -218,12 +225,16 @@
             If you want numbers sourced directly from real-life data, go to <a
                 href="https://www.hillrunner.com/calculators/treadmill-pace-conversions/">Hill Runner Treadmill Pace
                 Conversions</a> I just wanted something that came up on my iPhone cleanly.
-            <br/>Of course, <a href="https://www.realclearscience.com/quick_and_clear_science/2017/05/30/you_may_need_to_run_15_faster_on_a_treadmill_to_equal_running_outside.html">You May Need to Run 15% Faster on a Treadmill to Equal Running Outside</a> completely disagrees.
+            <br/>Of course, <a
+                href="https://www.realclearscience.com/quick_and_clear_science/2017/05/30/you_may_need_to_run_15_faster_on_a_treadmill_to_equal_running_outside.html">You
+                May Need to Run 15% Faster on a Treadmill to Equal Running Outside</a> completely disagrees.
         </div>
     </div>
     <?php
-        function card_header($title) {
-        }
+    function card_header($title)
+    {
+    }
+
     ?>
 
     <a data-toggle="collapse" href="#collapseRaceTimeToMph" role="button"
