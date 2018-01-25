@@ -3,7 +3,7 @@
 <html>
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1"/>
-    <meta name="description" content="A collection of pace conversions to/from MPH, built with my iPhone and treadmill in mind."/>
+    <meta name="description" content="A collection of mobile-friendly treadmill pace calculators."/>
     <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-beta.3/css/bootstrap.min.css"
           integrity="sha384-Zug+QiDoJOrZ5t4lssLdxGhVrurbmBWopoEl+M6BdEfwnCJZtKxi1KgxUyJq13dy" crossorigin="anonymous">
     <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"
@@ -18,7 +18,7 @@
 
     <script type="text/javascript" src="conversions.js"></script>
 
-    <title>Treadmill Science - a collection of treadmill pace conversion calculators</title>
+    <title>Mobile friendly treadmill pace calculators</title>
     <style type="text/css">
     </style>
     <meta name="viewport" content="width = device-width">
@@ -71,7 +71,7 @@
 <body>
 <div id="home">
     <div class="toolbar">
-        <h1>Treadmill Pace Conversions</h1>
+        <h1>Pace Calculators</h1>
     </div>
 </div>
 <div id="accordion" role="tablist">
